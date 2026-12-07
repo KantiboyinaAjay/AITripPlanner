@@ -16,7 +16,7 @@ class GraphGuilder():
             # CurrencyConversionTool(),
             # ExpenseCalculatorTool()
         ]
-        self.system_prompt = SystemPrompt()
+        self.system_prompt = SystemPrompt
 
     def agent_function(self, state: MessagesState):
         user_question = state["messages"]
