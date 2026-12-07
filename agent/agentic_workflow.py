@@ -1,6 +1,6 @@
 
 from utils.model_loader import ModelLoader
-from prompt_library.prompt import SystemPrompt
+from prompt_library.prompt import SYSTEM_PROMPT
 from langgraph.graph import StateGraph, MessagesState, END, START
 from langgraph.prebuilt import ToolNode, tools_condition
 # from tools.weather_info_tool import WeatherInfoTool
@@ -9,14 +9,14 @@ from langgraph.prebuilt import ToolNode, tools_condition
 # from tools.expense_calculator_tool import ExpenseCalculatorTool
 
 class GraphGuilder():
-    def __init__(self):
+    def __init__(self, model_provider: str = "groq"):
         self.tools = [
             # WeatherInfoTool(),
             # PlaceSearchTool(),
             # CurrencyConversionTool(),
             # ExpenseCalculatorTool()
         ]
-        self.system_prompt = SystemPrompt
+        self.system_prompt = SYSTEM_PROMPT
 
     def agent_function(self, state: MessagesState):
         user_question = state["messages"]
