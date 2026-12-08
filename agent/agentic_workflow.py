@@ -3,19 +3,31 @@ from utils.model_loader import ModelLoader
 from prompt_library.prompt import SYSTEM_PROMPT
 from langgraph.graph import StateGraph, MessagesState, END, START
 from langgraph.prebuilt import ToolNode, tools_condition
-# from tools.weather_info_tool import WeatherInfoTool
-# from tools.place_search_tool import PlaceSearchTool
-# from tools.currency_conversion_tool import CurrencyConversionTool
-# from tools.expense_calculator_tool import ExpenseCalculatorTool
+from tools.weather_info_tool import WeatherInfoTool
+from tools.place_search_tool import PlaceSearchTool
+from tools.currency_conversion_tool import CurrencyConversionTool
+from tools.expense_calculator_tool import ExpenseCalculatorTool
 
 class GraphGuilder():
     def __init__(self, model_provider: str = "groq"):
-        self.tools = [
-            # WeatherInfoTool(),
-            # PlaceSearchTool(),
-            # CurrencyConversionTool(),
-            # ExpenseCalculatorTool()
-        ]
+        self.model_provider = ModelLoader(model_provider = model_provider)
+        self.llm = self.model_provider.load_llm()
+        self.tools = []
+
+        self.weather_tool = WeatherInfoTool()
+        self.place_search_tool = PlaceSearchTool()
+        self.currency_conversion_tool = CurrencyConversionTool()
+        self.expense_calculator_tool = ExpenseCalculatorTool()
+
+        self.tools.extend([
+            * self.weather_tool.weather_tool_list,
+            * self.place_search_tool.place_search_tool_list,
+            * self.currency_conversion_tool.currency_conversion_tool_list,
+            * self.expense_calculator_tool.expense_calculator_tool_list
+        ])
+
+        self.llm_with_tools = self.llm.bind_tools(tools = self.tools)
+        self.graph = None
         self.system_prompt = SYSTEM_PROMPT
 
     def agent_function(self, state: MessagesState):
