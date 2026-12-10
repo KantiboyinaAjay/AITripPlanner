@@ -5,8 +5,8 @@ from langgraph.graph import StateGraph, MessagesState, END, START
 from langgraph.prebuilt import ToolNode, tools_condition
 from tools.weather_info_tool import WeatherInfoTool
 from tools.place_search_tool import PlaceSearchTool
-from tools.currency_conversion_tool import CurrencyConversionTool
-from tools.expense_calculator_tool import ExpenseCalculatorTool
+from tools.currency_conversion_tool import CurrencyConverterTool
+from tools.expense_calculator_tool import CalculatorTool
 
 class GraphGuilder():
     def __init__(self, model_provider: str = "groq"):
@@ -16,14 +16,14 @@ class GraphGuilder():
 
         self.weather_tool = WeatherInfoTool()
         self.place_search_tool = PlaceSearchTool()
-        self.currency_conversion_tool = CurrencyConversionTool()
-        self.expense_calculator_tool = ExpenseCalculatorTool()
+        self.currency_conversion_tool = CurrencyConverterTool()
+        self.expense_calculator_tool = CalculatorTool()
 
         self.tools.extend([
             * self.weather_tool.weather_tool_list,
             * self.place_search_tool.place_search_tool_list,
-            * self.currency_conversion_tool.currency_conversion_tool_list,
-            * self.expense_calculator_tool.expense_calculator_tool_list
+            * self.currency_conversion_tool.currency_converter_tool_list,
+            * self.expense_calculator_tool.calculator_tool_list
         ])
 
         self.llm_with_tools = self.llm.bind_tools(tools = self.tools)
@@ -42,7 +42,7 @@ class GraphGuilder():
         graph_builder.add_node("agent", self.agent_function)
         graph_builder.add_node("tool_node", ToolNode(tools = self.tools))
         graph_builder.add_edge(START,"agent")
-        graph_builder.add_conditional_edges("agent", tools_condition)
+        graph_builder.add_conditional_edges("agent", tools_condition, {'tools': 'tool_node', '__end__': END})
         graph_builder.add_edge("tool_node", "agent")
         graph_builder.add_edge("agent",END)
 

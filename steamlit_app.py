@@ -29,7 +29,7 @@ if submit_button and user_input.strip():
     # Send the query to the FastAPI server
     try:
         with st.spinner("Bot is thinking..."):
-            payload = {"question": user_input}
+            payload = {"query": user_input}
             response = requests.post(f"{BASE_URL}/query", json=payload)
 
         if response.status_code == 200:

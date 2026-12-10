@@ -1,7 +1,7 @@
 import os
 from typing import Any, Literal, Optional, Dict, List
 from dotenv import load_dotenv
-from langchain.tools import Tool
+from langchain_core.tools import tool
 from utils.weather_info import WeatherForecastTool
 
 class WeatherInfoTool:
@@ -15,8 +15,9 @@ class WeatherInfoTool:
 
         @tool
         def get_current_weather(location: str) -> str:
+            """Get current weather information for a specified location."""
             weather_data = self.weather_service.get_current_weather(location)
-            print(weather_data)
+            # print(weather_data)
             if weather_data:
                 temp = weather_data.get("main", {}).get("temp", "N/A")
                 desc = weather_data.get("weather", [{}])[0].get("description", "N/A")
@@ -25,8 +26,9 @@ class WeatherInfoTool:
 
         @tool
         def get_weather_forecast(location: str) -> str:
+            """Get weather forecast information for a specified location."""
             forecast_data = self.weather_service.get_weather_forecast(location)
-            print(forecast_data)
+            # print(forecast_data)
             if forecast_data and "list" in forecast_data:
                 forecast_summary = []
                 for i in range(len(forecast_data["list"])):

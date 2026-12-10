@@ -11,7 +11,7 @@ class QueryRequest(BaseModel):
 
 @app.post("/query")
 def query_endpoint(query: QueryRequest):
-    print(query)
+    print(query.query)
     try:
         graph_builder = GraphGuilder(model_provider="groq")
         graph = graph_builder()
@@ -21,7 +21,7 @@ def query_endpoint(query: QueryRequest):
             f.write(png_graph)
 
         print(f"Graph generated and saved as 'my_graph.png' in the current directory: {os.getcwd()}")
-        messages = {"messages": [query.question]}
+        messages = {"messages": [query.query]}
         response = graph.invoke(messages)
 
         if isinstance(response, dict) and "messages" in response:
